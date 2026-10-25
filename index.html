@@ -66,6 +66,10 @@ footer{text-align:center;color:var(--mu);font-size:12px;margin-top:34px}
 .cta.wc{justify-content:center;text-align:center}.cta.wc .tx{flex:none;text-align:center}
 #sec{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .ct.ed .csum{display:flex;align-items:center;gap:12px;padding:11px 0}.ct.ed .tx{flex:1}.pk.ed{display:flex;align-items:center;gap:10px}.pkt{flex:1;min-width:0}
+.ptl{display:flex;align-items:center;gap:14px;margin-top:12px;padding:15px 16px;border-radius:16px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#0B3B82,#1769E0);box-shadow:0 8px 22px rgba(23,105,224,.28)}.ptl .ib{background:rgba(255,255,255,.18);color:#fff}.ptl .tx span{color:#dbe9ff}.ptl>i:last-child{font-size:14px;opacity:.9}
+@media (min-width:600px){.w{max-width:560px}}
+@media (min-width:960px){body{padding:56px 40px 96px}.w{max-width:1040px;display:grid;grid-template-columns:320px minmax(0,1fr);column-gap:64px;align-items:start}header{grid-column:1;grid-row:1;position:sticky;top:56px;text-align:left}header .av{margin:0 0 18px}header .bio{margin:10px 0 0;max-width:30ch}main{grid-column:2;grid-row:1}footer{grid-column:1/-1}#adm{grid-column:1/-1}h2:first-child{margin-top:0}}
+@media (max-width:360px){body{padding:28px 14px 96px}.g2{gap:8px}.row,.tile{padding:12px}h1{font-size:25px}}
 .fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;padding:12px 18px;border-radius:999px;border:0;background:linear-gradient(135deg,var(--a),var(--a2));color:var(--ink);font:inherit;font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35)}
 .sh{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;z-index:60}.sh[hidden]{display:none}
 .sp{background:var(--card);color:var(--tx);width:100%;max-width:460px;border-radius:20px 20px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));border:1px solid var(--bd)}
@@ -158,6 +162,8 @@ $("#fs").onclick=()=>{const t=$("#p1").value.trim();if(!t){toast("Name is requir
 const rec={t,d:$("#p2").value.trim()};
 const next=JSON.parse(JSON.stringify(cfg));if(i==null)next.pkg.push(rec);else next.pkg[i]=rec;sh.hidden=true;save(next)};
 $("#p1").focus()}
+const PT="https://claude.ai/artifact/SbVENexgQXDJHzUv3MqD8v";
+function toolsLink(){return `<a class="ptl" href="${PT}" target="_blank" rel="noopener"><span class="ib"><i class="fa-solid fa-screwdriver-wrench"></i></span><span class="tx"><b>PRIMETOOLS</b><span>Everything you need. All in one place.</span></span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>`}
 function render(){
 $("#app").innerHTML=sec("youtube","Watch on YouTube",false)+sec("social","Follow",true)+sec("community","Join the community",true)+
 `<div class="gap"></div>
@@ -171,7 +177,7 @@ ${pkgHtml()}
 <p class="sg">Creative • Professional • Reliable</p>
 </div></div></div></div>`}
 function toast(m,ms){const t=$("#ts");if(!t)return;clearTimeout(toast.t);clearTimeout(toast.h);
-const err=/wrong|locked|too many|couldn|only the page|required/i.test(m),ok=!err&&/mode|copied/i.test(m);
+const err=/wrong|locked|too many|couldn|only the page|required|not load|check your|nothing to|choose an|enter |failed/i.test(m),ok=!err&&/mode|copied/i.test(m);
 t.className="toast"+(err?" err":ok?" ok":"");
 t.innerHTML='<i class="fa-solid '+(err?"fa-circle-xmark":ok?"fa-circle-check":"fa-circle-info")+'"></i><span>'+m+"</span>";
 t.hidden=false;t.style.animation="none";void t.offsetWidth;t.style.animation="";
