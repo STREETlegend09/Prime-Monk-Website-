@@ -250,8 +250,8 @@ const cm=$("#cm");
 cm.innerHTML='<div class="sp" role="dialog" aria-modal="true"><h3>Enter code</h3><label for="cc">Code</label><input id="cc" type="password" inputmode="numeric" autocomplete="off" maxlength="8"><div class="bt"><button id="cx">Cancel</button><button id="co" class="pr">Enter</button></div></div>';
 cm.hidden=false;
 const go=()=>{const v=$("#cc").value.trim();cm.hidden=true;
-if(v==="2008"){setLk({});setAdm(true);edit=true;try{sessionStorage.setItem("pm-edit","1")}catch(e){}mountAdmin();render();toast("Admin mode on")}
-else if(v==="6205"){setLk({});setAdm(false);edit=false;try{sessionStorage.setItem("pm-edit","0")}catch(e){}$("#adm").innerHTML="";render();toast("Normal mode")}
+if(v==="6205"){setLk({});setAdm(true);edit=true;try{sessionStorage.setItem("pm-edit","1")}catch(e){}mountAdmin();render();toast("Admin mode on")}
+else if(v==="2008"){setLk({});setAdm(false);edit=false;try{sessionStorage.setItem("pm-edit","0")}catch(e){}$("#adm").innerHTML="";render();toast("Normal mode")}
 else{const L=getLk(),f=(L.f||0)+1;if(f>=3){setLk({f:0,until:Date.now()+864e5});toast("Too many wrong attempts. Locked for 24 hours.",5000)}else{const w=f===1?15:30;setLk({f,until:Date.now()+w*1000});toast("Wrong code. Wait "+w+" sec. Attempts left: "+(3-f),4000)}}};
 $("#cx").onclick=()=>{cm.hidden=true};$("#co").onclick=go;
 $("#cc").onkeydown=e=>{if(e.key==="Enter")go()};
